@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Credentials
+kaggle.json
+.env
+
+# Datasets (keep directory structure via .gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+
+# Training artifacts & exports
+outputs/*
+!outputs/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.onnx
