@@ -65,7 +65,7 @@ export function useMonitor(onAlert: (label: SirenLabel) => void) {
         if (result?.alert) alertCallback.current(result.alert);
       }
     };
-    instance.onerror = () => fail('Model belum dapat dijalankan. Coba muat ulang atau gunakan uji file audio.');
+    instance.onerror = () => fail('Model belum dapat dijalankan. Coba muat ulang model.');
     instance.postMessage({ type: 'load', apiBase } satisfies WorkerRequest);
     return () => { stop(); instance.terminate(); worker.current = null; };
   }, [revision, stop]);
@@ -88,11 +88,11 @@ export function useMonitor(onAlert: (label: SirenLabel) => void) {
       if (processing.current) {
         gate.current?.breakSequence();
         droppedWindows.current = [...droppedWindows.current.filter(at => capturedAt - at < 10000), capturedAt];
-        if (droppedWindows.current.length >= 3) stop('Pemrosesan terlalu lambat untuk pemantauan langsung. Gunakan model yang lebih ringan atau uji file audio.');
+        if (droppedWindows.current.length >= 3) stop('Pemrosesan terlalu lambat untuk pemantauan langsung. Coba muat ulang model.');
         return;
       }
       processing.current = true;
-      timeout.current = setTimeout(() => stop('Pemrosesan model terlalu lama. Coba ulang atau gunakan uji file audio.'), 10000);
+      timeout.current = setTimeout(() => stop('Pemrosesan model terlalu lama. Coba muat ulang model.'), 10000);
       worker.current.postMessage({ type: 'predict', samples, sequence, capturedAt, sessionId } satisfies WorkerRequest, [samples.buffer as ArrayBuffer]);
     }, () => stop('Akses mikrofon terhenti. Tekan Mulai untuk mencoba lagi.'));
     capture.current = recorder;

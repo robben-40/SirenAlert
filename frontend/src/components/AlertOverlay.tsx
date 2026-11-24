@@ -3,8 +3,8 @@ import { Ambulance, Siren, Truck } from 'lucide-react';
 import type { SirenLabel } from '../lib/contracts';
 import type { Preferences } from '../hooks/useSettings';
 
-export function AlertOverlay({ label, test, preferences, onDismiss }: {
-  label: SirenLabel; test: boolean; preferences: Preferences; onDismiss: () => void;
+export function AlertOverlay({ label, preferences, onDismiss }: {
+  label: SirenLabel; preferences: Preferences; onDismiss: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,14 +19,14 @@ export function AlertOverlay({ label, test, preferences, onDismiss }: {
     <dialog ref={dialog} className={`alert-dialog ${preferences.flash && !reducedMotion ? 'has-flash' : ''}`}
       aria-labelledby="alert-title" aria-describedby="alert-description" onCancel={event => { event.preventDefault(); onDismiss(); }}>
       <div className="alert-body">
-        <p className="alert-eyebrow"><Siren aria-hidden="true" />{test ? 'Uji peringatan' : 'Sirene terdeteksi'}</p>
+        <p className="alert-eyebrow"><Siren aria-hidden="true" />Sirene terdeteksi</p>
         <div className="alert-center">
           <div className="alert-emblem"><Icon aria-hidden="true" /></div>
-          <h1 id="alert-title">{test ? 'Contoh peringatan' : label === 'ambulance' ? 'Sirene ambulans' : 'Sirene pemadam'}</h1>
-          <p id="alert-description">{test ? 'Ini adalah uji tampilan dan getaran, bukan hasil deteksi.' : 'Perhatikan sekitar dan beri jalan jika aman.'}</p>
+          <h1 id="alert-title">{label === 'ambulance' ? 'Sirene ambulans' : 'Sirene pemadam'}</h1>
+          <p id="alert-description">Perhatikan sekitar dan beri jalan jika aman.</p>
         </div>
         <button className="sa-primary cursor-interaction" onClick={onDismiss} autoFocus>Saya mengerti</button>
-        <p className="sa-footnote">{test ? 'Tutup untuk kembali.' : 'Pemantauan tetap aktif.'}</p>
+        <p className="sa-footnote">Pemantauan tetap aktif.</p>
       </div>
     </dialog>
   );

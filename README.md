@@ -62,8 +62,8 @@ npm run dev
 Buka **http://localhost:5173**. Dokumentasi API tersedia di **http://localhost:8000/docs**.
 Pengujian mikrofon di HP membutuhkan HTTPS; alamat LAN HTTP biasa tidak cukup.
 
-Model terlatih belum ada di repository. Aplikasi tetap dapat dibuka untuk mencoba tampilan,
-pengaturan, dan tombol **Uji peringatan**. Pemantauan nyata akan dinonaktifkan dengan pesan
+Model terlatih belum ada di repository. Aplikasi tetap dapat dibuka untuk mencoba tampilan
+dan pengaturan. Pemantauan nyata akan dinonaktifkan dengan pesan
 yang jelas sampai model valid dipasang; tidak ada prediksi acak atau model dummy dalam aplikasi.
 
 ### Memasang model hasil training

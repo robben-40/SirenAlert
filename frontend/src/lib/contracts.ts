@@ -48,14 +48,6 @@ export interface Prediction {
   inference_ms: number;
 }
 
-export interface UploadResult {
-  model_id: string;
-  duration_seconds: number;
-  predictions: (Prediction & { offset_seconds: number })[];
-  siren_detected: boolean;
-  confirmed_label: SirenLabel | null;
-}
-
 export type WorkerRequest =
   | { type: 'load'; apiBase: string }
   | { type: 'predict'; samples: Float32Array; sequence: number; capturedAt: number; sessionId: number };
@@ -94,7 +86,3 @@ export function validatePolicy(policy: AlertPolicy): void {
     throw new Error('Konfigurasi peringatan tidak valid.');
   }
 }
-
-export const labelText: Record<Label, string> = {
-  ambulance: 'Ambulans', firetruck: 'Pemadam kebakaran', traffic: 'Lalu lintas',
-};

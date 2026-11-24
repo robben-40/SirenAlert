@@ -12,7 +12,7 @@
 | Ambulance, firetruck, traffic | Mapping eksplisit dari metadata, tidak mengasumsikan urutan kelas |
 | Konfirmasi beberapa window | Default 3 prediksi kelas sirene yang sama, confidence ≥ 0.8, cooldown 10 detik |
 | Peringatan visual dan getaran | Layar peringatan, kilatan terbatas, Vibration API bila didukung, toggle yang jelas |
-| Unggah audio sebagai demo cadangan | Halaman Uji file audio → POST WAV ke FastAPI; Docker siap untuk Hugging Face Spaces |
+| Unggah audio sebagai demo cadangan | Endpoint POST WAV FastAPI terpisah dari UI utama; Docker siap untuk Hugging Face Spaces |
 
 Threshold, jumlah konfirmasi, dan cooldown adalah **nilai awal**, bukan hasil validasi model.
 Kalibrasi melalui pengujian validation set dan pengukuran alert delay sebagaimana proposal.
@@ -30,7 +30,9 @@ di RAM; tidak ditulis ke localStorage, IndexedDB, service worker cache, atau dik
 
 Backend mendistribusikan model dan konfigurasi tervalidasi, menghitung checksum SHA-256,
 dan menjalankan inferensi **hanya** untuk file yang secara eksplisit diunggah pengguna.
-File unggahan diproses di memori, maksimal WAV PCM 16-bit mono/stereo 30 detik / 8 MB.
+Menu unggah tidak ditampilkan dalam aplikasi utama. Endpoint cadangan tetap tersedia untuk
+integrasi/demo terpisah. File unggahan diproses di memori, maksimal WAV PCM 16-bit
+mono/stereo 30 detik / 8 MB.
 Hasil setiap unggahan dihitung secara terpisah, sehingga konfirmasi tidak tercampur antar pengguna.
 
 Endpoint:
@@ -123,8 +125,9 @@ motion meniadakan kilatan; peringatan tetap jelas secara statis.
 
 ### Backend / Hugging Face Spaces
 
-Root Dockerfile membangun frontend dan memasukkannya bersama FastAPI, sehingga demo unggah
-juga dapat dibuka langsung di domain backend. Port default 7860; dapat diubah lewat `PORT`.
+Root Dockerfile membangun frontend dan memasukkannya bersama FastAPI pada domain backend.
+Endpoint unggah cadangan dapat dipakai oleh integrasi/demo terpisah; aplikasi utama tidak
+menampilkan menu unggah. Port default 7860; dapat diubah lewat `PORT`.
 
 ```powershell
 docker build -t sirenalert .
@@ -141,6 +144,5 @@ Frontend tidak otomatis berpindah ke inferensi server ketika offline/browser gag
 - Tes backend memakai graph ONNX sintetis sementara untuk mengecek kontrak dan alur API.
   Graph itu bukan classifier terlatih dan tidak didistribusikan sebagai model aplikasi.
 - Tes frontend mencakup ring buffer, hop audio, parity DSP, konfirmasi/cooldown, dan lifecycle sesi.
-- `Uji peringatan` adalah uji antarmuka/haptic dengan label eksplisit, bukan prediksi model.
 - Akurasi, noise robustness, latensi pada HP, konsumsi baterai, instalasi iOS/Android, dan perilaku
   mikrofon nyata tetap harus diuji dengan model asli dan perangkat target.
