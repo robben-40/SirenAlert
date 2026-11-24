@@ -20,6 +20,18 @@ venv/
 # Credentials
 kaggle.json
 .env
+.env.local
+.env.*.local
+
+# Web app and local tooling
+node_modules/
+.cache/
+.pytest_cache/
+.ruff_cache/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
 
 # Datasets (keep directory structure via .gitkeep)
 data/raw/*
