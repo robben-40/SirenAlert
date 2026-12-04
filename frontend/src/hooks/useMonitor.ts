@@ -3,11 +3,15 @@ import { apiBase } from '../lib/api';
 import { AlertGate } from '../lib/alert-gate';
 import { AudioCapture } from '../lib/capture';
 import type { ModelStatus, SirenLabel, WorkerRequest, WorkerResponse } from '../lib/contracts';
+import { MESSAGES, type Language } from '../lib/i18n';
 
 type ModelState = { kind: 'loading' | 'ready' | 'error'; message: string; cached: boolean };
 
-export function useMonitor(onAlert: (label: SirenLabel) => void) {
-  const [modelState, setModelState] = useState<ModelState>({ kind: 'loading', message: 'Menyiapkan model…', cached: false });
+export function useMonitor(onAlert: (label: SirenLabel) => void, language: Language = 'id') {
+  const copy = MESSAGES[language].monitor;
+  const copyRef = useRef(copy);
+  copyRef.current = copy;
+  const [modelState, setModelState] = useState<ModelState>({ kind: 'loading', message: copy.loadingInit, cached: false });
   const [active, setActive] = useState(false);
   const [starting, setStarting] = useState(false);
   const [candidate, setCandidate] = useState(false);
@@ -41,7 +45,7 @@ export function useMonitor(onAlert: (label: SirenLabel) => void) {
   }, []);
 
   useEffect(() => {
-    setModelState({ kind: 'loading', message: 'Menyiapkan model di perangkat…', cached: false });
+    setModelState({ kind: 'loading', message: copyRef.current.loadingDevice, cached: false });
     const instance = new Worker(new URL('../workers/detector.worker.ts', import.meta.url), { type: 'module' });
     worker.current = instance;
     const fail = (message: string) => {
@@ -53,7 +57,7 @@ export function useMonitor(onAlert: (label: SirenLabel) => void) {
       if (message.type === 'loading') setModelState({ kind: 'loading', message: message.message, cached: false });
       if (message.type === 'ready') {
         status.current = message.status;
-        setModelState({ kind: 'ready', message: 'Model siap di perangkat.', cached: message.cached });
+        setModelState({ kind: 'ready', message: copyRef.current.readyDevice, cached: message.cached });
       }
       if (message.type === 'error' && (message.sessionId === undefined || message.sessionId === run.current)) fail(message.message);
       if (message.type === 'prediction' && message.sessionId === run.current && capture.current) {
@@ -65,13 +69,13 @@ export function useMonitor(onAlert: (label: SirenLabel) => void) {
         if (result?.alert) alertCallback.current(result.alert);
       }
     };
-    instance.onerror = () => fail('Model belum dapat dijalankan. Coba muat ulang model.');
+    instance.onerror = () => fail(copyRef.current.workerError);
     instance.postMessage({ type: 'load', apiBase } satisfies WorkerRequest);
     return () => { stop(); instance.terminate(); worker.current = null; };
   }, [revision, stop]);
 
   useEffect(() => {
-    const visibility = () => { if (document.hidden && capture.current) stop('Pemantauan berhenti karena aplikasi tidak terlihat. Tekan Mulai saat kembali.'); };
+    const visibility = () => { if (document.hidden && capture.current) stop(copyRef.current.hiddenStop); };
     const pageHide = () => stop();
     document.addEventListener('visibilitychange', visibility);
     window.addEventListener('pagehide', pageHide);
@@ -88,13 +92,13 @@ export function useMonitor(onAlert: (label: SirenLabel) => void) {
       if (processing.current) {
         gate.current?.breakSequence();
         droppedWindows.current = [...droppedWindows.current.filter(at => capturedAt - at < 10000), capturedAt];
-        if (droppedWindows.current.length >= 3) stop('Pemrosesan terlalu lambat untuk pemantauan langsung. Coba muat ulang model.');
+        if (droppedWindows.current.length >= 3) stop(copyRef.current.tooSlow);
         return;
       }
       processing.current = true;
-      timeout.current = setTimeout(() => stop('Pemrosesan model terlalu lama. Coba muat ulang model.'), 10000);
+      timeout.current = setTimeout(() => stop(copyRef.current.timeout), 10000);
       worker.current.postMessage({ type: 'predict', samples, sequence, capturedAt, sessionId } satisfies WorkerRequest, [samples.buffer as ArrayBuffer]);
-    }, () => stop('Akses mikrofon terhenti. Tekan Mulai untuk mencoba lagi.'));
+    }, () => stop(copyRef.current.micStopped));
     capture.current = recorder;
     try {
       await recorder.start();
@@ -111,9 +115,9 @@ export function useMonitor(onAlert: (label: SirenLabel) => void) {
       if (sessionId !== run.current) return;
       const denied = failure instanceof DOMException && failure.name === 'NotAllowedError';
       const missing = failure instanceof DOMException && failure.name === 'NotFoundError';
-      stop(denied ? 'Izin mikrofon ditolak. Izinkan mikrofon lewat pengaturan situs, lalu coba lagi.' :
-        missing ? 'Mikrofon tidak ditemukan pada perangkat ini.' :
-        failure instanceof Error ? failure.message : 'Mikrofon belum dapat digunakan.');
+      stop(denied ? copyRef.current.micDenied :
+        missing ? copyRef.current.micMissing :
+        failure instanceof Error ? failure.message : copyRef.current.micUnavailable);
     }
   };
 

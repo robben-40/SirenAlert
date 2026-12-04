@@ -71,8 +71,12 @@ def audio_to_tensor(samples: np.ndarray, sample_rate: int, config: ModelConfig) 
         norm="slaney",
     )
     db = librosa.power_to_db(mel, ref=np.max, top_db=config.top_db)
+    if config.normalization == "zscore":
+        scaled = (db - db.mean()) / (db.std() + 1e-6)
+    else:
+        scaled = np.clip((db + config.top_db) / config.top_db, 0, 1)
     image = resize_bilinear(
-        np.clip((db + config.top_db) / config.top_db, 0, 1),
+        scaled,
         config.image_height,
         config.image_width,
     )

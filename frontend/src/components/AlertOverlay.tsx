@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Ambulance, Siren, Truck } from 'lucide-react';
 import type { SirenLabel } from '../lib/contracts';
+import { MESSAGES } from '../lib/i18n';
 import type { Preferences } from '../hooks/useSettings';
 
 export function AlertOverlay({ label, preferences, onDismiss }: {
@@ -8,6 +9,7 @@ export function AlertOverlay({ label, preferences, onDismiss }: {
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const copy = MESSAGES[preferences.language].alert;
   useEffect(() => {
     const element = dialog.current;
     element?.showModal();
@@ -19,14 +21,14 @@ export function AlertOverlay({ label, preferences, onDismiss }: {
     <dialog ref={dialog} className={`alert-dialog ${preferences.flash && !reducedMotion ? 'has-flash' : ''}`}
       aria-labelledby="alert-title" aria-describedby="alert-description" onCancel={event => { event.preventDefault(); onDismiss(); }}>
       <div className="alert-body">
-        <p className="alert-eyebrow"><Siren aria-hidden="true" />Sirene terdeteksi</p>
+        <p className="alert-eyebrow"><Siren aria-hidden="true" />{copy.eyebrow}</p>
         <div className="alert-center">
           <div className="alert-emblem"><Icon aria-hidden="true" /></div>
-          <h1 id="alert-title">{label === 'ambulance' ? 'Sirene ambulans' : 'Sirene pemadam'}</h1>
-          <p id="alert-description">Perhatikan sekitar dan beri jalan jika aman.</p>
+          <h1 id="alert-title">{label === 'ambulance' ? copy.ambulance : copy.firetruck}</h1>
+          <p id="alert-description">{copy.description}</p>
         </div>
-        <button className="sa-primary cursor-interaction" onClick={onDismiss} autoFocus>Saya mengerti</button>
-        <p className="sa-footnote">Pemantauan tetap aktif.</p>
+        <button className="sa-primary cursor-interaction" onClick={onDismiss} autoFocus>{copy.dismiss}</button>
+        <p className="sa-footnote">{copy.footnote}</p>
       </div>
     </dialog>
   );

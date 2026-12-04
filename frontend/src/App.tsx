@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ArrowLeft, AudioLines, Download, LoaderCircle, Mic, Monitor, Moon, Play, RefreshCw, Scan, Settings as SettingsIcon, Square, Sun, Vibrate } from 'lucide-react';
+import { ArrowLeft, AudioLines, Download, Languages, LoaderCircle, Mic, Monitor, Moon, Play, RefreshCw, Scan, Settings as SettingsIcon, Square, Sun, Vibrate } from 'lucide-react';
 import { AlertOverlay } from './components/AlertOverlay';
 import { AudioVisual } from './components/AudioVisual';
 import { PreferenceSelect, type PreferenceOption } from './components/PreferenceSelect';
@@ -7,29 +7,36 @@ import { useMonitor } from './hooks/useMonitor';
 import { usePwa } from './hooks/usePwa';
 import { useSettings, type Preferences } from './hooks/useSettings';
 import type { SirenLabel } from './lib/contracts';
+import { MESSAGES, type Language } from './lib/i18n';
 
 type Page = 'monitor' | 'settings';
-const themeOptions: readonly PreferenceOption<Preferences['theme']>[] = [
-  { value: 'auto', label: 'Ikuti perangkat', description: 'Sesuai pengaturan HP', icon: Monitor },
-  { value: 'light', label: 'Terang', description: 'Latar terang', icon: Sun },
-  { value: 'dark', label: 'Gelap', description: 'Latar gelap', icon: Moon },
-];
-const textOptions: readonly PreferenceOption<number>[] = [
-  { value: 18, label: 'Besar', previewSize: 18 },
-  { value: 20, label: 'Lebih besar', previewSize: 20 },
-  { value: 22, label: 'Terbesar', previewSize: 22 },
-];
 
 export default function App() {
   const [page, setPage] = useState<Page>('monitor');
   const [alert, setAlert] = useState<SirenLabel | null>(null);
   const { settings, setSettings, vibrationSupported } = useSettings();
   const onAlert = useCallback((label: SirenLabel) => setAlert(previous => previous ?? label), []);
-  const monitor = useMonitor(onAlert);
+  const monitor = useMonitor(onAlert, settings.language);
   const pwa = usePwa();
   const back = useRef<HTMLButtonElement>(null);
   const settingsButton = useRef<HTMLButtonElement>(null);
   const [online, setOnline] = useState(navigator.onLine);
+  const copy = MESSAGES[settings.language];
+
+  const themeOptions: readonly PreferenceOption<Preferences['theme']>[] = [
+    { value: 'auto', label: copy.settings.themes.auto.label, description: copy.settings.themes.auto.description, icon: Monitor },
+    { value: 'light', label: copy.settings.themes.light.label, description: copy.settings.themes.light.description, icon: Sun },
+    { value: 'dark', label: copy.settings.themes.dark.label, description: copy.settings.themes.dark.description, icon: Moon },
+  ];
+  const textOptions: readonly PreferenceOption<number>[] = [
+    { value: 18, label: copy.settings.textSizes[18], previewSize: 18 },
+    { value: 20, label: copy.settings.textSizes[20], previewSize: 20 },
+    { value: 22, label: copy.settings.textSizes[22], previewSize: 22 },
+  ];
+  const languageOptions: readonly PreferenceOption<Language>[] = [
+    { value: 'id', label: copy.settings.languages.id.label, description: copy.settings.languages.id.description, icon: Languages },
+    { value: 'en', label: copy.settings.languages.en.label, description: copy.settings.languages.en.description, icon: Languages },
+  ];
 
   useEffect(() => {
     const network = () => setOnline(navigator.onLine);
@@ -46,56 +53,73 @@ export default function App() {
   const change = (key: 'flash' | 'vibrate', checked: boolean) => setSettings(previous => ({ ...previous, [key]: checked }));
   const ready = monitor.modelState.kind === 'ready';
   const busy = monitor.active || monitor.starting;
-  const title = monitor.starting ? 'Membuka mikrofon' : monitor.candidate ? 'Memeriksa sirene' : monitor.active ? 'Mendengarkan' : ready ? 'Siap memantau' : monitor.modelState.kind === 'loading' ? 'Menyiapkan model' : 'Model belum siap';
-  const description = monitor.candidate ? 'Memastikan pola sirene sebelum memberi peringatan.' : monitor.warmingUp ? 'Mengumpulkan jendela audio pertama…' : monitor.active ? 'Belum ada sirene terkonfirmasi.' : 'Deteksi sirene ambulans dan pemadam di sekitarmu.';
+  const title = monitor.starting
+    ? copy.status.startingTitle
+    : monitor.candidate
+      ? copy.status.candidateTitle
+      : monitor.active
+        ? copy.status.activeTitle
+        : ready
+          ? copy.status.readyTitle
+          : monitor.modelState.kind === 'loading'
+            ? copy.status.loadingTitle
+            : copy.status.errorTitle;
+  const description = monitor.candidate
+    ? copy.status.candidateDesc
+    : monitor.warmingUp
+      ? copy.status.warmingDesc
+      : monitor.active
+        ? copy.status.activeDesc
+        : copy.status.idleDesc;
   const toggle = (name: 'flash' | 'vibrate', label: string, Icon: typeof Scan) => {
     const supported = name !== 'vibrate' || vibrationSupported;
     const enabled = settings[name] && supported;
     return <label className={`sa-quick cursor-interaction ${!supported ? 'is-disabled' : ''}`} data-enabled={enabled}>
       <span className="sa-quick-heading"><Icon className="sa-icon" aria-hidden="true" /><span className="sa-quick-label" id={`${name}-label`}>{label}</span></span>
-      <span className="sa-quick-meta"><span className="sa-quick-value" aria-hidden="true">{!supported ? 'Tidak didukung' : enabled ? 'Aktif' : 'Nonaktif'}</span><input className="sa-toggle cursor-interaction" type="checkbox" role="switch" aria-labelledby={`${name}-label`} checked={enabled} disabled={!supported} onChange={event => change(name, event.target.checked)} /></span>
+      <span className="sa-quick-meta"><span className="sa-quick-value" aria-hidden="true">{!supported ? copy.unsupported : enabled ? copy.active : copy.inactive}</span><input className="sa-toggle cursor-interaction" type="checkbox" role="switch" aria-labelledby={`${name}-label`} checked={enabled} disabled={!supported} onChange={event => change(name, event.target.checked)} /></span>
     </label>;
   };
 
   return <div className="app-stage">
     <div className="sa-app" data-theme={settings.theme} data-active={monitor.active} style={{ '--sa-size': `${settings.textSize}px` } as CSSProperties}>
       <header className="sa-header">
-        {page === 'monitor' ? <span className="sa-brand-mark" aria-hidden="true"><AudioLines className="sa-icon" /></span> : <button ref={back} className="sa-icon-button cursor-interaction" aria-label="Kembali" onClick={() => navigate('monitor')}><ArrowLeft className="sa-icon" aria-hidden="true" /></button>}
-        <p className="sa-name">{page === 'monitor' ? 'SirenAlert' : 'Pengaturan'}</p>
-        {page === 'monitor' && <button ref={settingsButton} className="sa-icon-button cursor-interaction" aria-label="Buka pengaturan" onClick={() => navigate('settings')}><SettingsIcon className="sa-icon" aria-hidden="true" /></button>}
+        {page === 'monitor' ? <span className="sa-brand-mark" aria-hidden="true"><AudioLines className="sa-icon" /></span> : <button ref={back} className="sa-icon-button cursor-interaction" aria-label={copy.backAria} onClick={() => navigate('monitor')}><ArrowLeft className="sa-icon" aria-hidden="true" /></button>}
+        <p className="sa-name">{page === 'monitor' ? copy.appName : copy.settingsTitle}</p>
+        {page === 'monitor' && <button ref={settingsButton} className="sa-icon-button cursor-interaction" aria-label={copy.openSettingsAria} onClick={() => navigate('settings')}><SettingsIcon className="sa-icon" aria-hidden="true" /></button>}
       </header>
 
       <main className="sa-content">
         {page === 'monitor' && <section className="sa-monitor" aria-labelledby="monitor-title">
-          <h1 className="sa-screen-title" id="monitor-title">Deteksi sirene</h1>
+          <h1 className="sa-screen-title" id="monitor-title">{copy.monitorTitle}</h1>
           <div className="sa-state">
-            <div className="sa-panel-top"><span>Mikrofon</span><span className="sa-status-pill" data-active={monitor.active}>{monitor.active ? 'Aktif' : 'Nonaktif'}</span></div>
+            <div className="sa-panel-top"><span>{copy.microphone}</span><span className="sa-status-pill" data-active={monitor.active}>{monitor.active ? copy.active : copy.inactive}</span></div>
             <div className="sa-signal" aria-hidden="true"><AudioVisual active={monitor.active} analyser={monitor.analyser} /><div className="sa-state-symbol" data-active={monitor.active}>{monitor.modelState.kind === 'loading' || monitor.starting ? <LoaderCircle className="sa-icon spin" /> : monitor.active ? <AudioLines className="sa-icon" /> : <Mic className="sa-icon" />}</div></div>
             <div role="status" aria-live="polite" aria-atomic="true"><h2>{title}</h2><p className="sa-status-description">{description}</p></div>
           </div>
-          <div className="sa-quick-controls" aria-label="Peringatan cepat">{toggle('flash', 'Kilatan layar', Scan)}{toggle('vibrate', 'Getaran', Vibrate)}</div>
-          <button className="sa-primary cursor-interaction" data-stop={busy} disabled={!ready && !busy} onClick={() => busy ? monitor.stop() : void monitor.start()}>{busy ? <Square className="sa-icon" aria-hidden="true" /> : <Play className="sa-icon" aria-hidden="true" />}{monitor.starting ? 'Batal' : monitor.active ? 'Hentikan' : 'Mulai memantau'}</button>
-          {monitor.active && <p className="sa-footnote">Biarkan aplikasi tetap terbuka.</p>}
-          {monitor.modelState.kind !== 'ready' && <div className={`notice ${monitor.modelState.kind === 'error' ? 'is-error' : ''}`} role="status"><p>{monitor.modelState.message}</p>{monitor.modelState.kind === 'error' && <button className="text-button cursor-interaction" onClick={monitor.reload}><RefreshCw size={18} aria-hidden="true" />Muat ulang model</button>}</div>}
-          {ready && (!online || monitor.modelState.cached) && <p className="notice" role="status">{!online ? 'Offline · model tersedia di perangkat.' : 'Menggunakan model tersimpan di perangkat.'}</p>}
+          <div className="sa-quick-controls" aria-label={copy.quickAlertsAria}>{toggle('flash', copy.flash, Scan)}{toggle('vibrate', copy.vibrate, Vibrate)}</div>
+          <button className="sa-primary cursor-interaction" data-stop={busy} disabled={!ready && !busy} onClick={() => busy ? monitor.stop() : void monitor.start()}>{busy ? <Square className="sa-icon" aria-hidden="true" /> : <Play className="sa-icon" aria-hidden="true" />}{monitor.starting ? copy.cancel : monitor.active ? copy.stop : copy.start}</button>
+          {monitor.active && <p className="sa-footnote">{copy.keepOpen}</p>}
+          {monitor.modelState.kind !== 'ready' && <div className={`notice ${monitor.modelState.kind === 'error' ? 'is-error' : ''}`} role="status"><p>{monitor.modelState.message}</p>{monitor.modelState.kind === 'error' && <button className="text-button cursor-interaction" onClick={monitor.reload}><RefreshCw size={18} aria-hidden="true" />{copy.reloadModel}</button>}</div>}
+          {ready && (!online || monitor.modelState.cached) && <p className="notice" role="status">{!online ? copy.offlineNotice : copy.cachedNotice}</p>}
           {monitor.error && <p className="notice is-error" role="alert">{monitor.error}</p>}
         </section>}
 
-        {page === 'settings' && <section aria-label="Pengaturan aplikasi">
-          <div className="sa-setting-group"><h2>Peringatan</h2>
-            <label className="sa-setting"><span>Kilatan layar</span><input className="sa-toggle cursor-interaction" role="switch" type="checkbox" checked={settings.flash} onChange={event => change('flash', event.target.checked)} /></label>
-            <label className="sa-setting"><span>Getaran<small>{vibrationSupported ? 'Jika didukung perangkat.' : 'Browser ini tidak mendukung getaran.'}</small></span><input className="sa-toggle cursor-interaction" role="switch" type="checkbox" checked={settings.vibrate && vibrationSupported} disabled={!vibrationSupported} onChange={event => change('vibrate', event.target.checked)} /></label>
-            {!settings.flash && (!settings.vibrate || !vibrationSupported) && <p className="sa-warning">Peringatan tetap muncul di layar.</p>}
+        {page === 'settings' && <section aria-label={copy.settings.sectionAria}>
+          <div className="sa-setting-group"><h2>{copy.settings.alertsHeading}</h2>
+            <label className="sa-setting"><span>{copy.flash}</span><input className="sa-toggle cursor-interaction" role="switch" type="checkbox" checked={settings.flash} onChange={event => change('flash', event.target.checked)} /></label>
+            <label className="sa-setting"><span>{copy.vibrate}<small>{vibrationSupported ? copy.settings.vibrateSupported : copy.settings.vibrateUnsupported}</small></span><input className="sa-toggle cursor-interaction" role="switch" type="checkbox" checked={settings.vibrate && vibrationSupported} disabled={!vibrationSupported} onChange={event => change('vibrate', event.target.checked)} /></label>
+            {!settings.flash && (!settings.vibrate || !vibrationSupported) && <p className="sa-warning">{copy.settings.alertFallbackWarning}</p>}
           </div>
-          <div className="sa-setting-group"><h2>Tampilan</h2>
-            <PreferenceSelect label="Tema" value={settings.theme} options={themeOptions} onChange={theme => setSettings(previous => ({ ...previous, theme }))} />
-            <PreferenceSelect label="Ukuran tulisan" value={settings.textSize} options={textOptions} onChange={textSize => setSettings(previous => ({ ...previous, textSize }))} />
+          <div className="sa-setting-group"><h2>{copy.settings.displayHeading}</h2>
+            <PreferenceSelect label={copy.settings.languageLabel} value={settings.language} options={languageOptions} onChange={language => setSettings(previous => ({ ...previous, language }))} />
+            <PreferenceSelect label={copy.settings.themeLabel} value={settings.theme} options={themeOptions} onChange={theme => setSettings(previous => ({ ...previous, theme }))} />
+            <PreferenceSelect label={copy.settings.textSizeLabel} value={settings.textSize} options={textOptions} onChange={textSize => setSettings(previous => ({ ...previous, textSize }))} />
           </div>
-          <div className="sa-setting-group"><h2>Aplikasi</h2>
-            {pwa.canInstall && <button className="secondary-button cursor-interaction" onClick={() => void pwa.install()}><Download size={20} aria-hidden="true" />Pasang aplikasi</button>}
-            {!pwa.installed && !pwa.canInstall && <p className="setting-note">Untuk memasang, gunakan menu browser “Tambahkan ke layar utama”.</p>}
-            {pwa.updateAvailable && <button className="secondary-button cursor-interaction" disabled={busy} onClick={pwa.update}>Perbarui aplikasi</button>}
-            {pwa.updateAvailable && busy && <p className="setting-note">Hentikan pemantauan sebelum memperbarui.</p>}
+          <div className="sa-setting-group"><h2>{copy.settings.appHeading}</h2>
+            {pwa.canInstall && <button className="secondary-button cursor-interaction" onClick={() => void pwa.install()}><Download size={20} aria-hidden="true" />{copy.settings.installApp}</button>}
+            {!pwa.installed && !pwa.canInstall && <p className="setting-note">{copy.settings.installHint}</p>}
+            {pwa.updateAvailable && <button className="secondary-button cursor-interaction" disabled={busy} onClick={pwa.update}>{copy.settings.updateApp}</button>}
+            {pwa.updateAvailable && busy && <p className="setting-note">{copy.settings.updateBusyHint}</p>}
           </div>
         </section>}
       </main>

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "model_id": "custom_cnn_e2_bs64_int8",
+  "labels": ["ambulance", "firetruck", "traffic"],
+  "input_name": "input",
+  "output_name": "logits",
+  "output_kind": "logits",
+  "sample_rate": 16000,
+  "window_seconds": 3,
+  "hop_seconds": 1,
+  "n_fft": 1024,
+  "hop_length": 256,
+  "n_mels": 128,
+  "f_min": 20,
+  "f_max": 8000,
+  "top_db": 80,
+  "image_width": 224,
+  "image_height": 224,
+  "channels": 3,
+  "layout": "NCHW",
+  "normalization": "zscore"
+}

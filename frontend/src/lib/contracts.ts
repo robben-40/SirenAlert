@@ -22,7 +22,7 @@ export interface ModelConfig {
   image_height: 224;
   channels: 1 | 3;
   layout: 'NCHW' | 'NHWC';
-  normalization: 'db_minmax' | 'imagenet';
+  normalization: 'db_minmax' | 'imagenet' | 'zscore';
 }
 
 export interface AlertPolicy {
@@ -66,7 +66,7 @@ export function validateConfig(config: ModelConfig): void {
       new Set(config.labels).size !== 3 || !LABELS.every(label => config.labels.includes(label)) ||
       ![512, 1024, 2048].includes(config.n_fft) || ![64, 128].includes(config.n_mels) ||
       ![1, 3].includes(config.channels) || !['NCHW', 'NHWC'].includes(config.layout) ||
-      !['db_minmax', 'imagenet'].includes(config.normalization) ||
+      !['db_minmax', 'imagenet', 'zscore'].includes(config.normalization) ||
       !['logits', 'probabilities'].includes(config.output_kind) ||
       !config.input_name || !config.output_name || !config.model_id) fail();
   if (!Number.isInteger(config.hop_length) || config.hop_length < 32 || config.hop_length > config.n_fft ||

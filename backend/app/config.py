@@ -34,7 +34,7 @@ class ModelConfig(BaseModel):
     image_height: Literal[224] = 224
     channels: Literal[1, 3] = 3
     layout: Literal["NCHW", "NHWC"] = "NCHW"
-    normalization: Literal["db_minmax", "imagenet"] = "imagenet"
+    normalization: Literal["db_minmax", "imagenet", "zscore"] = "imagenet"
 
     @model_validator(mode="after")
     def check_contract(self) -> ModelConfig:

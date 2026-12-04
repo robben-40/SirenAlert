@@ -75,9 +75,23 @@ export class Spectrogram {
       }
     }
     const reference = 10 * Math.log10(maxPower);
-    for (let i = 0; i < mel.length; i++) {
-      const db = Math.max(-c.top_db, 10 * Math.log10(Math.max(1e-10, mel[i])) - reference);
-      mel[i] = Math.max(0, Math.min(1, (db + c.top_db) / c.top_db));
+    if (c.normalization === 'zscore') {
+      let sum = 0;
+      for (let i = 0; i < mel.length; i++) {
+        const db = Math.max(-c.top_db, 10 * Math.log10(Math.max(1e-10, mel[i])) - reference);
+        mel[i] = db;
+        sum += db;
+      }
+      const mean = sum / mel.length;
+      let variance = 0;
+      for (let i = 0; i < mel.length; i++) variance += (mel[i] - mean) ** 2;
+      const denom = Math.sqrt(variance / mel.length) + 1e-6;
+      for (let i = 0; i < mel.length; i++) mel[i] = (mel[i] - mean) / denom;
+    } else {
+      for (let i = 0; i < mel.length; i++) {
+        const db = Math.max(-c.top_db, 10 * Math.log10(Math.max(1e-10, mel[i])) - reference);
+        mel[i] = Math.max(0, Math.min(1, (db + c.top_db) / c.top_db));
+      }
     }
     const height = c.image_height, width = c.image_width;
     const data = new Float32Array(c.channels * height * width);
