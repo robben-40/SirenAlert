@@ -1,0 +1,78 @@
+{
+  "config": {
+    "arch": "custom_cnn",
+    "transfer_mode": "scratch",
+    "lr": 0.001,
+    "batch_size": 64,
+    "aug_mode": "none",
+    "optimizer": "adam",
+    "epochs": 20,
+    "dropout": 0.0,
+    "weight_decay": 0.0,
+    "patience": 7,
+    "seed": 42
+  },
+  "val": {
+    "accuracy": 0.9887640449438202,
+    "macro_f1": 0.9886875659093087,
+    "siren_recall": 1.0,
+    "siren_precision": 1.0,
+    "traffic_far": 0.0,
+    "ambulance_recall": 0.9655172413793104,
+    "firetruck_recall": 1.0,
+    "traffic_recall": 1.0,
+    "confusion_matrix": [
+      [
+        28,
+        1,
+        0
+      ],
+      [
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        30
+      ]
+    ],
+    "loss": 0.05668362900824024
+  },
+  "test": {
+    "accuracy": 0.9333333333333333,
+    "macro_f1": 0.9327303561334087,
+    "siren_recall": 0.9833333333333333,
+    "siren_precision": 1.0,
+    "traffic_far": 0.0,
+    "ambulance_recall": 0.8666666666666667,
+    "firetruck_recall": 0.9333333333333333,
+    "traffic_recall": 1.0,
+    "confusion_matrix": [
+      [
+        26,
+        3,
+        1
+      ],
+      [
+        2,
+        28,
+        0
+      ],
+      [
+        0,
+        0,
+        30
+      ]
+    ],
+    "loss": 0.14696899397919574
+  },
+  "performance": {
+    "total_params": 390147,
+    "params_m": 0.39,
+    "model_size_mb": 1.5,
+    "inference_time_ms": 1.45,
+    "peak_memory_mb": 54.92
+  }
+}

@@ -1,0 +1,4 @@
+run_name,arch,transfer_mode,lr,batch_size,aug_mode,optimizer,epochs,dropout,weight_decay,total_params,params_m,model_size_mb,inference_time_ms,peak_memory_mb,best_epoch,epochs_run,train_time_sec,val_loss,val_acc,val_macro_f1,val_siren_recall,val_traffic_far,test_acc,test_macro_f1,test_siren_recall,test_siren_precision,test_traffic_far,test_ambulance_recall,test_firetruck_recall,test_traffic_recall
+E2_bs_16,custom_cnn,scratch,0.001,16,none,adam,20,0.0,0.0,390147,0.39,1.5,1.29,35.81,14,20,109.35,0.0444,1.0,1.0,1.0,0.0,0.9222,0.9215,0.9333,1.0,0.0,0.9333,0.8333,1.0
+baseline,custom_cnn,scratch,0.001,32,none,adam,20,0.0,0.0,390147,0.39,1.5,2.11,35.62,20,20,108.47,0.0691,0.9775,0.9772,0.9831,0.0,0.9222,0.9217,0.9333,1.0,0.0,0.8667,0.9,1.0
+E2_bs_64,custom_cnn,scratch,0.001,64,none,adam,20,0.0,0.0,390147,0.39,1.5,1.45,54.92,12,19,101.76,0.0567,0.9888,0.9887,1.0,0.0,0.9333,0.9327,0.9833,1.0,0.0,0.8667,0.9333,1.0

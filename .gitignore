@@ -42,9 +42,12 @@ data/external/*
 !data/external/.gitkeep
 
 # Training artifacts & exports
-outputs/*
-!outputs/.gitkeep
+outputs/experiments/
 *.pt
 *.pth
 *.ckpt
 *.onnx
+*.onnx.data
+!models/*.pt
+!models/*.onnx
+!models/*.onnx.data

@@ -1,0 +1,5 @@
+run_name,arch,transfer_mode,lr,batch_size,aug_mode,optimizer,epochs,dropout,weight_decay,total_params,params_m,model_size_mb,inference_time_ms,peak_memory_mb,best_epoch,epochs_run,train_time_sec,val_loss,val_acc,val_macro_f1,val_siren_recall,val_traffic_far,test_acc,test_macro_f1,test_siren_recall,test_siren_precision,test_traffic_far,test_ambulance_recall,test_firetruck_recall,test_traffic_recall
+baseline,custom_cnn,scratch,0.001,32,none,adam,20,0.0,0.0,390147,0.39,1.5,2.11,35.62,20,20,108.47,0.0691,0.9775,0.9772,0.9831,0.0,0.9222,0.9217,0.9333,1.0,0.0,0.8667,0.9,1.0
+E5_arch_crnn,crnn,scratch,0.001,32,none,adam,20,0.0,0.0,686595,0.69,2.63,1.52,45.68,14,20,108.44,0.0604,0.9775,0.9777,1.0,0.0333,0.9333,0.933,0.9833,1.0,0.0,0.9,0.9,1.0
+E5_arch_resnet50,resnet50,full_finetune,0.001,32,none,adam,20,0.0,0.0,23514179,23.51,89.99,9.18,408.1,17,20,195.84,0.0041,1.0,1.0,1.0,0.0,0.9667,0.9666,0.9833,1.0,0.0,0.9667,0.9333,1.0
+E5_arch_efficientnetv2_s,efficientnetv2_s,full_finetune,0.001,32,none,adam,20,0.0,0.0,20181331,20.18,77.79,29.5,338.48,10,17,175.58,0.0014,1.0,1.0,1.0,0.0,0.9667,0.9662,0.9833,1.0,0.0,0.9,1.0,1.0
