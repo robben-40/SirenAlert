@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#5046c8" />
+    <meta name="theme-color" content="#f7fafd" />
     <meta name="description" content="Deteksi sirene ambulans dan pemadam di perangkat, dengan peringatan visual dan getaran." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -11,6 +11,17 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <title>SirenAlert</title>
+    <script>
+      try {
+        var pref = JSON.parse(localStorage.getItem('sirenalert-preferences') || '{}');
+        var mode = pref.theme === 'light' || pref.theme === 'dark' ? pref.theme : 'auto';
+        var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.style.colorScheme = mode === 'auto' ? 'light dark' : mode;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#03060c' : '#f7fafd');
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

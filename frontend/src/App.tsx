@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { ArrowLeft, AudioLines, Download, Languages, LoaderCircle, Mic, Monitor, Moon, Play, RefreshCw, Scan, Settings as SettingsIcon, Square, Sun, Vibrate } from 'lucide-react';
 import { AlertOverlay } from './components/AlertOverlay';
 import { AudioVisual } from './components/AudioVisual';
@@ -71,29 +71,43 @@ export default function App() {
       : monitor.active
         ? copy.status.activeDesc
         : copy.status.idleDesc;
+  const trackSpot = (event: ReactPointerEvent<HTMLElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    event.currentTarget.style.setProperty('--mx', `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+    event.currentTarget.style.setProperty('--my', `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+  };
   const toggle = (name: 'flash' | 'vibrate', label: string, Icon: typeof Scan) => {
     const supported = name !== 'vibrate' || vibrationSupported;
     const enabled = settings[name] && supported;
-    return <label className={`sa-quick cursor-interaction ${!supported ? 'is-disabled' : ''}`} data-enabled={enabled}>
+    return <label className={`sa-quick cursor-interaction ${!supported ? 'is-disabled' : ''}`} data-enabled={enabled} onPointerMove={trackSpot}>
       <span className="sa-quick-heading"><Icon className="sa-icon" aria-hidden="true" /><span className="sa-quick-label" id={`${name}-label`}>{label}</span></span>
       <span className="sa-quick-meta"><span className="sa-quick-value" aria-hidden="true">{!supported ? copy.unsupported : enabled ? copy.active : copy.inactive}</span><input className="sa-toggle cursor-interaction" type="checkbox" role="switch" aria-labelledby={`${name}-label`} checked={enabled} disabled={!supported} onChange={event => change(name, event.target.checked)} /></span>
     </label>;
   };
 
   return <div className="app-stage">
-    <div className="sa-app" data-theme={settings.theme} data-active={monitor.active} style={{ '--sa-size': `${settings.textSize}px` } as CSSProperties}>
+    <div className="sa-app" data-theme={settings.theme} data-active={monitor.active} data-candidate={Boolean(monitor.candidate)} data-starting={monitor.starting} style={{ '--sa-size': `${settings.textSize}px` } as CSSProperties}>
       <header className="sa-header">
-        {page === 'monitor' ? <span className="sa-brand-mark" aria-hidden="true"><AudioLines className="sa-icon" /></span> : <button ref={back} className="sa-icon-button cursor-interaction" aria-label={copy.backAria} onClick={() => navigate('monitor')}><ArrowLeft className="sa-icon" aria-hidden="true" /></button>}
+        {page === 'monitor' ? <span className="sa-brand-mark" aria-hidden="true"><AudioLines className="sa-icon" /></span> : <button ref={back} className="sa-icon-button sa-back-button cursor-interaction" aria-label={copy.backAria} onClick={() => navigate('monitor')}><ArrowLeft className="sa-icon" aria-hidden="true" /></button>}
         <p className="sa-name">{page === 'monitor' ? copy.appName : copy.settingsTitle}</p>
-        {page === 'monitor' && <button ref={settingsButton} className="sa-icon-button cursor-interaction" aria-label={copy.openSettingsAria} onClick={() => navigate('settings')}><SettingsIcon className="sa-icon" aria-hidden="true" /></button>}
+        {page === 'monitor' && <button ref={settingsButton} className="sa-icon-button sa-settings-button cursor-interaction" aria-label={copy.openSettingsAria} onClick={() => navigate('settings')}><SettingsIcon className="sa-icon" aria-hidden="true" /></button>}
       </header>
 
       <main className="sa-content">
-        {page === 'monitor' && <section className="sa-monitor" aria-labelledby="monitor-title">
+        {page === 'monitor' && <section key="monitor" className="sa-monitor sa-view" aria-labelledby="monitor-title">
           <h1 className="sa-screen-title" id="monitor-title">{copy.monitorTitle}</h1>
-          <div className="sa-state">
-            <div className="sa-panel-top"><span>{copy.microphone}</span><span className="sa-status-pill" data-active={monitor.active}>{monitor.active ? copy.active : copy.inactive}</span></div>
-            <div className="sa-signal" aria-hidden="true"><AudioVisual active={monitor.active} analyser={monitor.analyser} /><div className="sa-state-symbol" data-active={monitor.active}>{monitor.modelState.kind === 'loading' || monitor.starting ? <LoaderCircle className="sa-icon spin" /> : monitor.active ? <AudioLines className="sa-icon" /> : <Mic className="sa-icon" />}</div></div>
+          <div className="sa-state" onPointerMove={trackSpot}>
+            <div className="sa-panel-top"><span>{copy.microphone}</span><span className="sa-status-pill" data-active={monitor.active} data-candidate={Boolean(monitor.candidate)}>{monitor.active ? copy.active : copy.inactive}</span></div>
+            <div className="sa-signal" aria-hidden="true">
+              <div className="sa-sonar" aria-hidden="true"><span className="sa-sonar-ring" /><span className="sa-sonar-ring" /><span className="sa-sonar-ring" /></div>
+              <svg className="sa-orbital" viewBox="0 0 116 116" width="116" height="116" fill="none" aria-hidden="true">
+                <circle className="sa-orbital-track" cx="58" cy="58" r="51" strokeWidth="1" strokeDasharray="3 5" />
+                <circle className="sa-orbital-arc" cx="58" cy="58" r="51" pathLength="100" strokeWidth="2.2" strokeDasharray="24 76" strokeLinecap="round" />
+              </svg>
+              <AudioVisual active={monitor.active} analyser={monitor.analyser} />
+              <div className="sa-state-symbol" data-active={monitor.active} data-candidate={Boolean(monitor.candidate)}>{monitor.modelState.kind === 'loading' || monitor.starting ? <LoaderCircle className="sa-icon spin" /> : monitor.active ? <AudioLines className="sa-icon" /> : <Mic className="sa-icon" />}</div>
+            </div>
             <div role="status" aria-live="polite" aria-atomic="true"><h2>{title}</h2><p className="sa-status-description">{description}</p></div>
           </div>
           <div className="sa-quick-controls" aria-label={copy.quickAlertsAria}>{toggle('flash', copy.flash, Scan)}{toggle('vibrate', copy.vibrate, Vibrate)}</div>
@@ -104,7 +118,7 @@ export default function App() {
           {monitor.error && <p className="notice is-error" role="alert">{monitor.error}</p>}
         </section>}
 
-        {page === 'settings' && <section aria-label={copy.settings.sectionAria}>
+        {page === 'settings' && <section key="settings" className="sa-view sa-settings-view" aria-label={copy.settings.sectionAria}>
           <div className="sa-setting-group"><h2>{copy.settings.alertsHeading}</h2>
             <label className="sa-setting"><span>{copy.flash}</span><input className="sa-toggle cursor-interaction" role="switch" type="checkbox" checked={settings.flash} onChange={event => change('flash', event.target.checked)} /></label>
             <label className="sa-setting"><span>{copy.vibrate}<small>{vibrationSupported ? copy.settings.vibrateSupported : copy.settings.vibrateUnsupported}</small></span><input className="sa-toggle cursor-interaction" role="switch" type="checkbox" checked={settings.vibrate && vibrationSupported} disabled={!vibrationSupported} onChange={event => change('vibrate', event.target.checked)} /></label>

@@ -23,6 +23,7 @@ export function AlertOverlay({ label, preferences, onDismiss }: {
       <div className="alert-body">
         <p className="alert-eyebrow"><Siren aria-hidden="true" />{copy.eyebrow}</p>
         <div className="alert-center">
+          <div className="alert-beacon" aria-hidden="true"><span /><span /></div>
           <div className="alert-emblem"><Icon aria-hidden="true" /></div>
           <h1 id="alert-title">{label === 'ambulance' ? copy.ambulance : copy.firetruck}</h1>
           <p id="alert-description">{copy.description}</p>

@@ -19,7 +19,7 @@ export const MESSAGES = {
     start: 'Mulai memantau',
     keepOpen: 'Biarkan aplikasi tetap terbuka.',
     reloadModel: 'Muat ulang model',
-    offlineNotice: 'Offline · model tersedia di perangkat.',
+    offlineNotice: 'Offline: model tersedia di perangkat.',
     cachedNotice: 'Menggunakan model tersimpan di perangkat.',
     status: {
       startingTitle: 'Membuka mikrofon',
@@ -103,7 +103,7 @@ export const MESSAGES = {
     start: 'Start monitoring',
     keepOpen: 'Keep the app open while monitoring.',
     reloadModel: 'Reload model',
-    offlineNotice: 'Offline · model available on device.',
+    offlineNotice: 'Offline: model available on device.',
     cachedNotice: 'Using model cached on device.',
     status: {
       startingTitle: 'Opening microphone',

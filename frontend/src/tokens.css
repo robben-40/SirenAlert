@@ -1,0 +1,350 @@
+:root {
+  color-scheme: light;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.44rem;
+  --text-2xl: 1.728rem;
+  --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem;
+  --text-display: 1.728rem;
+  --text-section: 1.2rem;
+  --text-title: 1rem;
+  --text-lead: 1rem;
+  --sa-size: 18px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 400ms;
+
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Signal Cockpit · Light (Pearl-Titanium Studio + Sapphire OLED Sonar Bay) */
+  --color-stage: oklch(92.5% 0.008 245);
+  --color-stage-bloom-a: oklch(72% 0.165 36 / 0.16);
+  --color-stage-bloom-b: oklch(70% 0.135 156 / 0.14);
+  --color-paper: oklch(98.4% 0.005 240);
+  --color-paper-2: oklch(95.8% 0.007 245);
+  --color-paper-3: oklch(92.0% 0.010 245);
+
+  /* Inset OLED Acoustic Sonar Display (always dark sapphire glass for maximum visual pop) */
+  --color-well: oklch(13.2% 0.018 248);
+  --color-well-active: oklch(14.8% 0.032 158);
+  --color-well-candidate: oklch(16.8% 0.038 72);
+  --color-well-edge: oklch(34% 0.022 248);
+  --color-well-grid: oklch(92% 0.010 240 / 0.09);
+  --color-well-signal: oklch(72% 0.205 38);
+  --color-well-signal-live: oklch(76% 0.190 156);
+  --color-well-signal-warn: oklch(83% 0.175 76);
+  --color-well-core-hi: oklch(26% 0.022 248);
+  --color-well-core-lo: oklch(17% 0.018 248);
+  --color-well-core-ink: oklch(13.5% 0.022 158);
+  --color-well-core-warn-ink: oklch(15% 0.025 70);
+
+  --color-ink: oklch(15.5% 0.014 250);
+  --color-ink-2: oklch(29% 0.014 250);
+  --color-muted: oklch(43% 0.014 250);
+  --color-rule: oklch(86% 0.010 245);
+  --color-rule-2: oklch(91% 0.008 245);
+  --color-field-edge: oklch(52% 0.014 250);
+
+  /* High-Voltage Safety Orange Accent */
+  --color-accent: oklch(51% 0.205 34);
+  --color-accent-hi: oklch(54% 0.210 36);
+  --color-accent-hover: oklch(46% 0.202 32);
+  --color-accent-deep: oklch(41% 0.192 30);
+  --color-accent-soft: oklch(93.5% 0.034 38);
+  --color-accent-border: oklch(60% 0.175 35);
+  --color-accent-ink: oklch(98.5% 0.005 80);
+  --color-focus: oklch(49% 0.205 34);
+
+  /* Electric Radar Emerald (Active Listening) & Candidate Amber */
+  --color-live: oklch(42% 0.142 158);
+  --color-live-soft: oklch(92.5% 0.042 158);
+  --color-live-border: oklch(50% 0.138 158);
+
+  --color-warn: oklch(46% 0.148 68);
+  --color-warn-soft: oklch(94% 0.048 76);
+  --color-warn-border: oklch(56% 0.142 70);
+
+  --color-error: oklch(45% 0.185 25);
+  --color-error-soft: oklch(94.5% 0.030 25);
+  --color-error-border: oklch(68% 0.115 25);
+  --color-success: oklch(44% 0.125 158);
+
+  /* Unified High-Voltage Emergency Crimson Takeover */
+  --color-alert-bg: oklch(45% 0.202 25);
+  --color-alert-bg-pulse: oklch(34% 0.172 24);
+  --color-alert-beam: oklch(84% 0.165 55 / 0.55);
+  --color-alert-ring: oklch(96% 0.018 50 / 0.55);
+  --color-alert-ink: oklch(98.4% 0.007 80);
+  --color-alert-muted: oklch(92.5% 0.022 45);
+  --color-alert-badge: oklch(33% 0.160 25);
+  --color-alert-rule: oklch(64% 0.135 28);
+  --color-alert-surface: oklch(98.0% 0.008 82);
+  --color-alert-surface-hover: oklch(94.2% 0.012 82);
+  --color-alert-surface-ink: oklch(22% 0.070 25);
+  --color-alert-focus: oklch(98.4% 0.007 80);
+
+  /* Precision Specular Lighting & Machined Depth */
+  --metal-hi: oklch(98.2% 0.005 240);
+  --metal-lo: oklch(90.5% 0.010 245);
+  --metal-hover-hi: oklch(96.0% 0.007 240);
+  --metal-hover-lo: oklch(86.5% 0.012 245);
+  --edge-light: inset 0 1px 0 oklch(99% 0.003 240 / 0.85);
+  --edge-light-accent: inset 0 1px 0 oklch(96% 0.035 55 / 0.42);
+  --edge-light-well: inset 0 1px 0 oklch(96% 0.012 240 / 0.16);
+  --well-inset: inset 0 2px 8px oklch(4% 0.015 250 / 0.65), inset 0 -1px 0 oklch(96% 0.010 240 / 0.10);
+  --specular-spot: oklch(72% 0.165 38 / 0.12);
+  --specular-spot-live: oklch(72% 0.165 156 / 0.14);
+  --sheen-beam: linear-gradient(90deg, transparent 0%, oklch(98% 0.010 60 / 0.36) 50%, transparent 100%);
+  --shell-top-rim: linear-gradient(90deg, transparent 8%, var(--color-accent) 50%, transparent 92%);
+
+  --shadow-shell: 0 2px 6px oklch(18% 0.016 250 / 0.08), 0 18px 34px -16px oklch(18% 0.020 250 / 0.24);
+  --shadow-part: 0 1px 2px oklch(18% 0.014 250 / 0.14), 0 6px 14px -4px oklch(18% 0.016 250 / 0.14);
+  --shadow-knob: 0 1px 3px oklch(16% 0.014 250 / 0.34);
+  --shadow-menu: 0 14px 24px -8px oklch(16% 0.016 250 / 0.24);
+  --shadow-card: none;
+
+  --panel-surface: linear-gradient(180deg, var(--color-paper-2), var(--color-paper-3));
+  --part-surface: linear-gradient(180deg, var(--metal-hi), var(--metal-lo));
+  --part-surface-hover: linear-gradient(180deg, var(--metal-hover-hi), var(--metal-hover-lo));
+  --accent-surface: linear-gradient(180deg, var(--color-accent-hi), var(--color-accent));
+  --accent-surface-hover: linear-gradient(180deg, var(--color-accent), var(--color-accent-deep));
+  --well-core-surface: linear-gradient(180deg, var(--color-well-core-hi), var(--color-well-core-lo));
+  --well-core-live-surface: linear-gradient(180deg, oklch(80% 0.185 156), var(--color-well-signal-live));
+  --well-core-warn-surface: linear-gradient(180deg, oklch(86% 0.170 80), var(--color-well-signal-warn));
+
+  --disabled-fill: var(--color-paper-3);
+  --disabled-ink: var(--color-muted);
+  --toggle-track: oklch(52% 0.014 250);
+  --toggle-knob-hi: oklch(98.5% 0.004 240);
+  --toggle-knob-lo: oklch(93.5% 0.008 245);
+  --toggle-knob: linear-gradient(180deg, var(--toggle-knob-hi), var(--toggle-knob-lo));
+  --toggle-knob-checked: linear-gradient(180deg, var(--toggle-knob-hi), var(--toggle-knob-lo));
+
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --tracking-display: -0.035em;
+  --display-weight: 700;
+
+  --radius-shell: 24px;
+  --radius-card: 20px;
+  --radius-well: 14px;
+  --radius-control: 12px;
+  --radius-part: 8px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+}
+
+/* Signal Cockpit · Dark (Obsidian Titanium Cockpit) */
+:root[data-theme="dark"],
+.sa-app[data-theme="dark"] {
+  color-scheme: dark;
+  --color-stage: oklch(8.5% 0.014 250);
+  --color-stage-bloom-a: oklch(58% 0.195 36 / 0.16);
+  --color-stage-bloom-b: oklch(60% 0.165 156 / 0.13);
+  --color-paper: oklch(12.2% 0.016 250);
+  --color-paper-2: oklch(16.2% 0.018 250);
+  --color-paper-3: oklch(20.6% 0.019 250);
+
+  --color-well: oklch(9.2% 0.016 250);
+  --color-well-active: oklch(13.2% 0.032 158);
+  --color-well-candidate: oklch(15.2% 0.038 72);
+  --color-well-edge: oklch(30% 0.022 250);
+  --color-well-grid: oklch(94% 0.010 240 / 0.08);
+  --color-well-signal: oklch(72% 0.210 38);
+  --color-well-signal-live: oklch(76% 0.190 156);
+  --color-well-signal-warn: oklch(83% 0.175 76);
+
+  --color-ink: oklch(95.5% 0.008 240);
+  --color-ink-2: oklch(84% 0.012 245);
+  --color-muted: oklch(71.5% 0.016 248);
+  --color-rule: oklch(26.5% 0.018 250);
+  --color-rule-2: oklch(22.0% 0.018 250);
+  --color-field-edge: oklch(52% 0.020 248);
+
+  --color-accent: oklch(68% 0.212 38);
+  --color-accent-hi: oklch(73% 0.205 42);
+  --color-accent-hover: oklch(74% 0.202 41);
+  --color-accent-deep: oklch(80% 0.185 45);
+  --color-accent-soft: oklch(22.5% 0.055 36);
+  --color-accent-border: oklch(62% 0.175 38);
+  --color-accent-ink: oklch(13.5% 0.022 36);
+  --color-focus: oklch(76% 0.195 40);
+
+  --color-live: oklch(76% 0.185 156);
+  --color-live-soft: oklch(21% 0.055 158);
+  --color-live-border: oklch(64% 0.155 156);
+
+  --color-warn: oklch(82% 0.175 76);
+  --color-warn-soft: oklch(23% 0.055 74);
+  --color-warn-border: oklch(66% 0.150 74);
+
+  --color-error: oklch(78% 0.145 28);
+  --color-error-soft: oklch(22% 0.058 25);
+  --color-error-border: oklch(52% 0.120 25);
+  --color-success: oklch(76% 0.135 158);
+
+  --color-alert-bg: oklch(42% 0.192 25);
+  --color-alert-bg-pulse: oklch(30% 0.158 24);
+  --color-alert-beam: oklch(84% 0.165 55 / 0.50);
+  --color-alert-ring: oklch(96% 0.018 50 / 0.50);
+  --color-alert-ink: oklch(97.5% 0.008 82);
+  --color-alert-muted: oklch(91% 0.022 45);
+  --color-alert-badge: oklch(29% 0.150 25);
+  --color-alert-rule: oklch(58% 0.130 28);
+  --color-alert-surface: oklch(95.5% 0.010 85);
+  --color-alert-surface-hover: oklch(90.5% 0.014 85);
+  --color-alert-surface-ink: oklch(18% 0.060 25);
+  --color-alert-focus: oklch(97.5% 0.008 82);
+
+  --metal-hi: oklch(34% 0.018 250);
+  --metal-lo: oklch(23% 0.018 250);
+  --metal-hover-hi: oklch(40% 0.018 250);
+  --metal-hover-lo: oklch(28% 0.018 250);
+  --edge-light: inset 0 1px 0 oklch(96% 0.010 240 / 0.14);
+  --edge-light-accent: inset 0 1px 0 oklch(97% 0.030 60 / 0.52);
+  --specular-spot: oklch(72% 0.195 38 / 0.14);
+  --specular-spot-live: oklch(76% 0.185 156 / 0.16);
+  --sheen-beam: linear-gradient(90deg, transparent 0%, oklch(98% 0.015 65 / 0.42) 50%, transparent 100%);
+
+  --shadow-shell: 0 0 0 1px var(--color-rule);
+  --shadow-part: 0 1px 2px oklch(4% 0.015 250 / 0.50);
+  --shadow-knob: 0 1px 2px oklch(4% 0.015 250 / 0.60);
+  --shadow-menu: 0 0 0 1px var(--color-rule), 0 12px 20px -8px oklch(4% 0.015 250 / 0.70);
+
+  --panel-surface: linear-gradient(180deg, var(--color-paper-3), var(--color-paper-2));
+  --accent-surface: linear-gradient(180deg, var(--color-accent-hi), var(--color-accent));
+  --accent-surface-hover: linear-gradient(180deg, var(--color-accent-deep), var(--color-accent-hover));
+  --disabled-fill: var(--color-paper-2);
+  --disabled-ink: var(--color-muted);
+  --toggle-track: var(--color-well);
+  --toggle-knob-hi: oklch(88% 0.010 240);
+  --toggle-knob-lo: oklch(76% 0.014 245);
+  --toggle-knob-on-hi: oklch(24% 0.025 38);
+  --toggle-knob-on-lo: oklch(14% 0.022 36);
+  --toggle-knob: linear-gradient(180deg, var(--toggle-knob-hi), var(--toggle-knob-lo));
+  --toggle-knob-checked: linear-gradient(180deg, var(--toggle-knob-on-hi), var(--toggle-knob-on-lo));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]),
+  .sa-app[data-theme="auto"] {
+    color-scheme: dark;
+    --color-stage: oklch(8.5% 0.014 250);
+    --color-stage-bloom-a: oklch(58% 0.195 36 / 0.16);
+    --color-stage-bloom-b: oklch(60% 0.165 156 / 0.13);
+    --color-paper: oklch(12.2% 0.016 250);
+    --color-paper-2: oklch(16.2% 0.018 250);
+    --color-paper-3: oklch(20.6% 0.019 250);
+
+    --color-well: oklch(9.2% 0.016 250);
+    --color-well-active: oklch(13.2% 0.032 158);
+    --color-well-candidate: oklch(15.2% 0.038 72);
+    --color-well-edge: oklch(30% 0.022 250);
+    --color-well-grid: oklch(94% 0.010 240 / 0.08);
+    --color-well-signal: oklch(72% 0.210 38);
+    --color-well-signal-live: oklch(76% 0.190 156);
+    --color-well-signal-warn: oklch(83% 0.175 76);
+
+    --color-ink: oklch(95.5% 0.008 240);
+    --color-ink-2: oklch(84% 0.012 245);
+    --color-muted: oklch(71.5% 0.016 248);
+    --color-rule: oklch(26.5% 0.018 250);
+    --color-rule-2: oklch(22.0% 0.018 250);
+    --color-field-edge: oklch(52% 0.020 248);
+
+    --color-accent: oklch(68% 0.212 38);
+    --color-accent-hi: oklch(73% 0.205 42);
+    --color-accent-hover: oklch(74% 0.202 41);
+    --color-accent-deep: oklch(80% 0.185 45);
+    --color-accent-soft: oklch(22.5% 0.055 36);
+    --color-accent-border: oklch(62% 0.175 38);
+    --color-accent-ink: oklch(13.5% 0.022 36);
+    --color-focus: oklch(76% 0.195 40);
+
+    --color-live: oklch(76% 0.185 156);
+    --color-live-soft: oklch(21% 0.055 158);
+    --color-live-border: oklch(64% 0.155 156);
+
+    --color-warn: oklch(82% 0.175 76);
+    --color-warn-soft: oklch(23% 0.055 74);
+    --color-warn-border: oklch(66% 0.150 74);
+
+    --color-error: oklch(78% 0.145 28);
+    --color-error-soft: oklch(22% 0.058 25);
+    --color-error-border: oklch(52% 0.120 25);
+    --color-success: oklch(76% 0.135 158);
+
+    --color-alert-bg: oklch(42% 0.192 25);
+    --color-alert-bg-pulse: oklch(30% 0.158 24);
+    --color-alert-beam: oklch(84% 0.165 55 / 0.50);
+    --color-alert-ring: oklch(96% 0.018 50 / 0.50);
+    --color-alert-ink: oklch(97.5% 0.008 82);
+    --color-alert-muted: oklch(91% 0.022 45);
+    --color-alert-badge: oklch(29% 0.150 25);
+    --color-alert-rule: oklch(58% 0.130 28);
+    --color-alert-surface: oklch(95.5% 0.010 85);
+    --color-alert-surface-hover: oklch(90.5% 0.014 85);
+    --color-alert-surface-ink: oklch(18% 0.060 25);
+    --color-alert-focus: oklch(97.5% 0.008 82);
+
+    --metal-hi: oklch(34% 0.018 250);
+    --metal-lo: oklch(23% 0.018 250);
+    --metal-hover-hi: oklch(40% 0.018 250);
+    --metal-hover-lo: oklch(28% 0.018 250);
+    --edge-light: inset 0 1px 0 oklch(96% 0.010 240 / 0.14);
+    --edge-light-accent: inset 0 1px 0 oklch(97% 0.030 60 / 0.52);
+    --specular-spot: oklch(72% 0.195 38 / 0.14);
+    --specular-spot-live: oklch(76% 0.185 156 / 0.16);
+    --sheen-beam: linear-gradient(90deg, transparent 0%, oklch(98% 0.015 65 / 0.42) 50%, transparent 100%);
+
+    --shadow-shell: 0 0 0 1px var(--color-rule);
+    --shadow-part: 0 1px 2px oklch(4% 0.015 250 / 0.50);
+    --shadow-knob: 0 1px 2px oklch(4% 0.015 250 / 0.60);
+    --shadow-menu: 0 0 0 1px var(--color-rule), 0 12px 20px -8px oklch(4% 0.015 250 / 0.70);
+
+    --panel-surface: linear-gradient(180deg, var(--color-paper-3), var(--color-paper-2));
+    --accent-surface: linear-gradient(180deg, var(--color-accent-hi), var(--color-accent));
+    --accent-surface-hover: linear-gradient(180deg, var(--color-accent-deep), var(--color-accent-hover));
+    --disabled-fill: var(--color-paper-2);
+    --disabled-ink: var(--color-muted);
+    --toggle-track: var(--color-well);
+    --toggle-knob-hi: oklch(88% 0.010 240);
+    --toggle-knob-lo: oklch(76% 0.014 245);
+    --toggle-knob-on-hi: oklch(24% 0.025 38);
+    --toggle-knob-on-lo: oklch(14% 0.022 36);
+    --toggle-knob: linear-gradient(180deg, var(--toggle-knob-hi), var(--toggle-knob-lo));
+    --toggle-knob-checked: linear-gradient(180deg, var(--toggle-knob-on-hi), var(--toggle-knob-on-lo));
+  }
+}

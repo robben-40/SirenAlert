@@ -1,0 +1,22 @@
+{
+  "scanned": "2026-12-04",
+  "findings": {
+    "fonts": "\"Segoe UI\", system-ui, sans-serif (frontend/src/styles.css L1, L31)",
+    "palette": "light-dark() custom properties scoped to .sa-app with purple-to-blue gradient #5046c8 -> #3559be (frontend/src/styles.css L11-L26)",
+    "motion": "CSS keyframes and transitions (frontend/src/styles.css L54, L62, L96, L103, L136-L146)",
+    "spacing": "unstructured pixel values, 38 off-4px values (frontend/src/styles.css)",
+    "framework": "React 19 + TypeScript + Vite 7 + Lucide + Vitest (frontend/package.json L17-L31)"
+  },
+  "preserve": [
+    "kept layout structure across Monitor, Settings, and AlertOverlay",
+    "light/dark/auto theme switching and 18/20/22px accessible text scaling",
+    "bilingual id/en interface and offline PWA architecture",
+    "all 23 handlers, 3 ids, and 20 unit tests"
+  ],
+  "introduce": [
+    "Ribbon theme (Dawn light + Two-in-the-Morning dark) in OKLCH tokens.css",
+    "self-hosted Instrument Sans and Figtree via @fontsource",
+    "balanced machined instrument surfaces, 4px token spacing, GPU scaleY waveform",
+    "unified high-contrast crimson emergency alert takeover and synced PWA icons"
+  ]
+}

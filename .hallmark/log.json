@@ -1,0 +1,57 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "restyle",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "custom",
+  "genre": "atmospheric",
+  "axes": "dark/geometric-sans/warm",
+  "modes": "light+dark",
+  "idea": "An obsidian-and-titanium acoustic safety cockpit whose inset sapphire OLED sonar bay breathes in standby, shifts to emerald radar when listening, and breaks to dual-beacon crimson on emergency detection",
+  "vibe": "high-voltage kinetic acoustic safety cockpit",
+  "nav": "kept",
+  "footer": "none",
+  "hero": "none",
+  "imagery": "none",
+  "photos": [],
+  "entry": "frontend/src/styles.css",
+  "fingerprint": "restyle-signal-cockpit",
+  "sections": [
+   "Monitor",
+   "Settings",
+   "AlertOverlay"
+  ],
+  "signature": "dark sapphire OLED acoustic radar well with 60fps spring-damped spectrum, concentric sonar rings, and rotating orbital scanner",
+  "waived": [],
+  "prompt": "high-voltage kinetic on-device emergency vehicle siren detector with smooth GPU animations",
+  "date": "2026-12-04"
+ },
+ {
+  "mode": "redesign",
+  "depth": "restyle",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "ribbon",
+  "genre": "atmospheric",
+  "axes": "light/grotesk-sans/chromatic-teal",
+  "modes": "light+dark",
+  "ribbon": "dawn+two-in-the-morning",
+  "nav": "kept",
+  "footer": "none",
+  "hero": "none",
+  "imagery": "none",
+  "photos": [],
+  "entry": "frontend/src/styles.css",
+  "fingerprint": "restyle-app-screen",
+  "sections": [
+   "Monitor",
+   "Settings",
+   "AlertOverlay"
+  ],
+  "signature": "recessed acoustic instrument panel with live scaleY waveform and machined metal emblem",
+  "waived": [],
+  "prompt": "on-device emergency vehicle siren detector for hearing-impaired and headphone users, accessible light and dark mode audio utility",
+  "date": "2026-12-04"
+ }
+]

@@ -23,7 +23,20 @@ export function useSettings() {
   useEffect(() => {
     try { localStorage.setItem('sirenalert-preferences', JSON.stringify(settings)); } catch { /* Private storage may be unavailable. */ }
     document.documentElement.style.colorScheme = settings.theme === 'auto' ? 'light dark' : settings.theme;
+    document.documentElement.dataset.theme = settings.theme;
     document.documentElement.lang = settings.language;
+    const query = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-color-scheme: dark)')
+      : null;
+    const syncThemeColor = () => {
+      const dark = settings.theme === 'dark' || (settings.theme === 'auto' && Boolean(query?.matches));
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#03060c' : '#f7fafd');
+    };
+    syncThemeColor();
+    if (settings.theme === 'auto' && query) {
+      query.addEventListener('change', syncThemeColor);
+      return () => query.removeEventListener('change', syncThemeColor);
+    }
   }, [settings]);
   return { settings, setSettings, vibrationSupported };
 }
